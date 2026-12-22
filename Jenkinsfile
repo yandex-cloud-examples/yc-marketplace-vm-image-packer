@@ -10,21 +10,20 @@ pipeline {
     stages {
         stage('Core') {
             steps {
-                sh label: '', script: "${env.PACKER_SH} ./jenkins-packer/packer/base.json"
+                sh label: '', script: "${env.PACKER_SH} ./packer/base.json"
             }
         }
         stage('Role-Based') {
             steps {
                 parallel(
                     nginx: {
-                        sh label: '', script: "${env.PACKER_SH} ./jenkins-packer/packer/nginx.json"
+                        sh label: '', script: "${env.PACKER_SH} ./packer/nginx.json"
                     },
                     django: {
-                        sh label: '', script: "${env.PACKER_SH} ./jenkins-packer/packer/django.json" 
+                        sh label: '', script: "${env.PACKER_SH} ./packer/django.json" 
                     }
                 )
             }
         }
     }
 }
-

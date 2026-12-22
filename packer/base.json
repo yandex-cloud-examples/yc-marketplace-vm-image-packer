@@ -2,7 +2,9 @@
   "variables": {
      "service_account_key_file": "{{env `YC_ACCOUNT_KEY_FILE`}}",
      "folder_id": "{{env `YC_FOLDER_ID`}}",
-     "subnet_id": "{{env `YC_SUBNET_ID`}}"
+     "subnet_id": "{{env `YC_SUBNET_ID`}}",
+     "disk_type": "network-ssd",
+     "zone": "{{env `YC_ZONE`}}"
   },
   "builders": [
     {
@@ -10,14 +12,14 @@
       "service_account_key_file" :  "{{user `service_account_key_file`}}",
       "folder_id": "{{user `folder_id`}}",
       "subnet_id": "{{user `subnet_id`}}",
-      "zone":      "ru-central1-b",
+      "zone": "{{user `zone`}}",
 
       "image_name":   "debian-11-base-{{isotime | clean_resource_name}}",
       "image_family": "debian-11-base",
       "image_description": "Yet another debian build 2",
 
       "source_image_family": "debian-11",
-      "disk_type":           "network-nvme",
+      "disk_type":           "{{user `disk_type`}}",
       "ssh_username":        "debian",
 
       "use_ipv4_nat": true
@@ -33,9 +35,8 @@
         "sleep 10",
         "echo changed",
 	"export DEBIAN_FRONTEND=noninteractive",
-	"sudo apt-get install -y linux-image-amd64=5.14.9-2~bpo11+1 linux-image-5.14.0-0.bpo.2-amd64=5.14.9-2~bpo11+1"
+	"sudo apt-get install -y linux-image-amd64"
       ]
     }
   ]
 }
-
